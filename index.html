@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#F7F4EE">
+  <meta name="color-scheme" content="light dark">
+  <title>Tableau de bord</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <script src="js/theme-boot.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="bandeau" id="haut">
+    <div class="bandeau-date">
+      <p class="date" id="date"></p>
+      <p class="heure" id="heure"></p>
+    </div>
+    <div class="meteo" id="meteo" aria-live="polite"></div>
+    <button class="bouton-icone" id="ouvrir-reglages" type="button" aria-label="Réglages" data-icon="gear"></button>
+  </header>
+
+  <div id="bandeaux"></div>
+
+  <main class="grille">
+    <div class="colonne">
+      <section id="aujourdhui" aria-labelledby="titre-aujourdhui">
+        <h2 id="titre-aujourdhui" class="visuellement-cache">Aujourd'hui</h2>
+        <div id="zone-priorites"></div>
+      </section>
+
+      <section id="agenda" class="carte" aria-labelledby="titre-agenda">
+        <h2 id="titre-agenda">Rendez-vous du jour</h2>
+        <div id="zone-agenda"></div>
+      </section>
+
+      <section id="minuteur" class="carte" aria-labelledby="titre-minuteur">
+        <h2 id="titre-minuteur">Minuteur</h2>
+        <div id="zone-minuteur"></div>
+      </section>
+    </div>
+
+    <div class="colonne">
+      <section id="taches" class="carte" aria-labelledby="titre-taches">
+        <h2 id="titre-taches">Mes tâches</h2>
+        <form id="ajout-rapide" class="ajout-rapide" autocomplete="off">
+          <label for="champ-ajout" class="visuellement-cache">Nouvelle idée ou tâche</label>
+          <input id="champ-ajout" type="text" maxlength="500" placeholder="Une idée ? Tape et Entrée" enterkeyhint="done">
+          <button type="submit" class="bouton-icone" aria-label="Ajouter" data-icon="plus"></button>
+        </form>
+        <div id="zone-taches"></div>
+      </section>
+
+      <section id="habitudes" class="carte" aria-labelledby="titre-habitudes">
+        <h2 id="titre-habitudes">Habitudes</h2>
+        <div id="zone-habitudes"></div>
+      </section>
+
+      <section id="objectifs" class="carte" aria-labelledby="titre-objectifs">
+        <h2 id="titre-objectifs">Objectifs</h2>
+        <div id="zone-objectifs"></div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="barre" aria-label="Aller à">
+    <a href="#haut">Aujourd'hui</a>
+    <a href="#taches">Tâches</a>
+    <button class="bouton-plus" id="bouton-plus" type="button" aria-label="Noter une idée" data-icon="plus"></button>
+    <a href="#habitudes">Habitudes</a>
+    <a href="#objectifs">Objectifs</a>
+  </nav>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <dialog class="fiche" id="fiche" aria-labelledby="fiche-titre">
+    <div class="fiche-entete">
+      <h2 id="fiche-titre"></h2>
+      <button type="button" class="bouton-icone" id="fiche-fermer" aria-label="Fermer" data-icon="close"></button>
+    </div>
+    <div class="fiche-corps" id="fiche-corps"></div>
+  </dialog>
+
+  <noscript><p class="carte">Cette page a besoin de JavaScript.</p></noscript>
+</body>
+</html>

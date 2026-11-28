@@ -1,0 +1,9 @@
+# Sauvegardes personnelles : ne jamais publier
+sauvegarde-*.json
+*.bak
+.DS_Store
+Thumbs.db
+
+# Notes locales (chemins personnels) : jamais publiées
+CLAUDE.md
+.claude/
